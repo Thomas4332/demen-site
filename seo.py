@@ -17,7 +17,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
-SITE = "https://demen-loja.github.io/"
+SITE = "https://demen.com.br/"
 HOJE = date.today().isoformat()
 LIBERAR_GOOGLE = os.environ.get("LIBERAR_GOOGLE") == "1"
 esc = lambda t: html.escape(str(t or ""), quote=True)
