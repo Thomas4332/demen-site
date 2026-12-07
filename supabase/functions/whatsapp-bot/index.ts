@@ -11,7 +11,7 @@ import { menu, responder, type Dados, type Saida } from "./bot.ts";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
 const GRAPH = "https://graph.facebook.com/v23.0";
-const DADOS_URL = env("DADOS_URL") || "https://demen-loja.github.io/produtos.json";
+const DADOS_URL = env("DADOS_URL") || "https://demen.com.br/produtos.json";
 const sb = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
 
 let cache: { em: number; dados: Dados } | null = null;
