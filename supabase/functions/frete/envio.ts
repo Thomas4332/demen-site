@@ -91,7 +91,7 @@ export async function cotar(d: Dados, cep: string, itens: ReturnType<typeof vali
       preco: Math.round(Number(o.custom_price ?? o.price) * 100) / 100,
       prazo: Number(o.custom_delivery_time ?? o.delivery_time) || null,
     }))
-    .filter((o: Opcao) => o.preco > 0)
+    .filter((o: Opcao) => o.preco > 0 && /\b(PAC|SEDEX)\b/i.test(o.nome)) // so Correios PAC/SEDEX — sem transportadora sem unidade em Sertania
     .sort((a: Opcao, b: Opcao) => a.preco - b.preco)
     .slice(0, 6);
   return { configurado: true, opcoes };
