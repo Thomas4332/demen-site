@@ -1840,7 +1840,8 @@ const INSTAGRAM = {
   function addMsg(texto, quem){
     const d = document.createElement('div');
     d.className = 'msg ' + (quem === 'user' ? 'user-m' : 'bot-m');
-    d.innerHTML = texto; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+    if (quem === 'user') { d.textContent = texto; } else { d.innerHTML = texto; }
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
     historico.push((quem === 'user' ? 'Cliente: ' : 'Bot: ') + d.textContent);
   }
   function opcoes(lista){ opc.innerHTML = lista.map(o => `<button>${o}</button>`).join(''); }
