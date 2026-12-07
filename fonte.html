@@ -1821,7 +1821,7 @@ const INSTAGRAM = {
     // endereço pelo CEP (ViaCEP, grátis)
     try { const v = await fetch(`https://viacep.com.br/ws/${cep}/json/`).then(r => r.json());
       if (v && !v.erro) { cepEndereco = [v.logradouro, v.bairro].filter(Boolean).join(', ') + ` — ${v.localidade}/${v.uf}`; cepLocal = [v.bairro, `${v.localidade}/${v.uf}`].filter(Boolean).join(' — '); $('cepInfo').textContent = '📍 ' + cepEndereco; if (!$('sacCidade').value) $('sacCidade').value = v.logradouro ? v.logradouro + ', ' : ''; }
-      else { $('cepInfo').textContent = 'CEP não encontrado. Confira os números.'; $('sacCepBtn').disabled = false; return; }
+      else { $('cepInfo').textContent = 'CEP não encontrado — confira o número ou fale com a gente no WhatsApp'; $('sacCepBtn').disabled = false; return; }
     } catch (e) { cepEndereco = ''; cepLocal = ''; }
     let cotacao = null;
     if (LOJA.freteCep && LOJA.funcoes && sacola.length) {
