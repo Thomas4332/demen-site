@@ -30,7 +30,7 @@ export const json = (req: Request, corpo: unknown, status = 200) =>
 let cache: { em: number; d: Dados } | null = null;
 export async function dados(): Promise<Dados> {
   if (cache && Date.now() - cache.em < 5 * 60_000) return cache.d;
-  const r = await fetch(SITE + "produtos.json?t=" + Date.now());
+  const r = await fetch(SITE.replace(/\/?$/, "/") + "produtos.json?t=" + Date.now());
   if (!r.ok) { if (cache) return cache.d; throw new Error("produtos.json " + r.status); }
   cache = { em: Date.now(), d: await r.json() };
   return cache.d;
