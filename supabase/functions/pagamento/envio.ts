@@ -6,8 +6,14 @@ export type Dados = { loja: any; produtos: Prod[] };
 export type Opcao = { id: string; nome: string; empresa: string; preco: number; prazo: number | null };
 
 const env = (k: string) => Deno.env.get(k) ?? "";
-export const SITE = env("SITE_URL") || "https://demen-loja.github.io/";
-const ORIGENS = [SITE.replace(/\/$/, ""), "http://127.0.0.1:8800", "http://localhost:8800"];
+export const SITE = env("SITE_URL") || "https://demen.com.br";
+const ORIGENS = [
+  SITE.replace(/\/$/, ""),
+  "https://www.demen.com.br",
+  "https://demen-loja.github.io",
+  "http://127.0.0.1:8800",
+  "http://localhost:8800",
+];
 
 export function cors(req: Request) {
   const o = req.headers.get("origin") || "";
